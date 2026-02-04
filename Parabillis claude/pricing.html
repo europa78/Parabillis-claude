@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing – Plans & Payment | Parabilis</title>
+  <meta name="description" content="Transparent pricing for Parabilis financing and marketing services. Choose from Starter, Growth, or Scale plans. Secure payment via Stripe.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Payment Modal */
+    .payment-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    
+    .payment-modal.active {
+      display: flex;
+    }
+    
+    .payment-modal-content {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      animation: modalSlideIn 0.4s ease;
+    }
+    
+    @keyframes modalSlideIn {
+      from { opacity: 0; transform: translateY(-30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    
+    .payment-modal-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--success), var(--success-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      animation: successPop 0.5s ease 0.2s both;
+    }
+    
+    @keyframes successPop {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    
+    .payment-modal-icon svg {
+      width: 40px;
+      height: 40px;
+      color: white;
+    }
+    
+    .payment-modal h3 {
+      margin-bottom: 0.75rem;
+    }
+    
+    .payment-modal p {
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+    
+    .payment-receipt {
+      background: #f6f9fc;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+    
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+    
+    .receipt-row span:first-child { color: var(--muted); }
+    .receipt-row span:last-child { font-weight: 600; }
+    
+    .receipt-row.total {
+      border-top: 1px dashed #ddd;
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+    }
+    
+    .receipt-row.total span:last-child { color: #635bff; font-size: 1.1rem; }
+    
+    /* Card brands */
+    .card-brands {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    .card-brand {
+      padding: 0.25rem 0.5rem;
+      background: #f6f9fc;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #697386;
+    }
+    
+    .card-brand.visa { background: #1a1f71; color: white; }
+    .card-brand.mc { background: #eb001b; color: white; }
+    .card-brand.amex { background: #006fcf; color: white; }
+    
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    
+    @media (max-width: 500px) {
+      .input-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header id="header">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="Parabilli_logo.png" alt="Parabilis">
+      </a>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <nav id="navMenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="why-us.html">Why Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="pricing.html" class="active">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <h1>Simple, Transparent Pricing</h1>
+    <p>Choose the plan that fits your growth goals. No hidden fees, ever.</p>
+  </div>
+
+  <!-- Pricing Section -->
+  <section class="fade-in">
+    <div class="section-header">
+      <span class="section-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <line x1="12" y1="1" x2="12" y2="23"/>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        Plans
+      </span>
+      <h2>Choose Your Plan</h2>
+      <p>All plans include financing pre-qualification and our 30-day growth sprint.</p>
+    </div>
+    
+    <div class="pricing-toggle">
+      <span id="toggleLabel1" class="active">Setup + Monthly</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="pricingToggle">
+        <span class="toggle-slider"></span>
+      </label>
+      <span id="toggleLabel2">Monthly Only</span>
+    </div>
+    
+    <div class="grid-3">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <div class="price">
+          <span class="price-setup">$5,000</span> + <span class="price-monthly">$2,000</span><span>/mo</span>
+        </div>
+        <ul class="pricing-features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Up to $100K credit line
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            SEO audit & strategy
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Google Business optimization
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            1 landing page
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Monthly reporting
+          </li>
+        </ul>
+        <a href="#payment" class="btn btn-secondary" style="width: 100%; justify-content: center;" onclick="selectPlan('starter')">Choose Starter</a>
+      </div>
+      
+      <div class="pricing-card featured">
+        <h3>Growth</h3>
+        <div class="price">
+          <span class="price-setup">$8,000</span> + <span class="price-monthly">$3,500</span><span>/mo</span>
+        </div>
+        <ul class="pricing-features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Up to $250K credit line
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Full SEO & content strategy
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Google Ads campaign
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            3 landing pages
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Bi-weekly strategy calls
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Priority support
+          </li>
+        </ul>
+        <a href="#payment" class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="selectPlan('growth')">Choose Growth</a>
+      </div>
+      
+      <div class="pricing-card">
+        <h3>Scale</h3>
+        <div class="price">
+          <span class="price-setup">$12,000</span> + <span class="price-monthly">$5,000</span><span>/mo</span>
+        </div>
+        <ul class="pricing-features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Up to $500K credit line
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Enterprise SEO & content
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Multi-channel ad campaigns
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Unlimited landing pages
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Weekly strategy calls
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Dedicated account manager
+          </li>
+        </ul>
+        <a href="#payment" class="btn btn-secondary" style="width: 100%; justify-content: center;" onclick="selectPlan('scale')">Choose Scale</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="fade-in" style="background: var(--white); max-width: none; padding: 5rem 2rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div class="section-header">
+        <span class="section-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Testimonials
+        </span>
+        <h2>What Our Clients Say</h2>
+        <p>Hear from government contractors who've accelerated their growth with Parabilis.</p>
+      </div>
+      
+      <div class="grid-3">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Parabilis helped us bridge the cash flow gap on a major DoD contract. Their financing was fast and the marketing support drove new opportunities we didn't expect."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JM</div>
+            <div class="testimonial-info">
+              <h5>James Mitchell</h5>
+              <span>CEO, Mitchell Defense Solutions</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <p class="testimonial-text">"The 30-day sprint exceeded our expectations. Within weeks, we saw a 40% increase in qualified leads from federal agencies. The ROI speaks for itself."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SK</div>
+            <div class="testimonial-info">
+              <h5>Sarah Kim</h5>
+              <span>VP Business Dev, Apex Federal</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Finally, a financing partner who understands government contracting. No more explaining our business model—they get it and deliver solutions that work."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RT</div>
+            <div class="testimonial-info">
+              <h5>Robert Thompson</h5>
+              <span>Founder, GovTech Innovations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Section -->
+  <section id="payment" class="fade-in">
+    <div class="section-header">
+      <span class="section-badge" style="background: rgba(99, 91, 255, 0.15); color: #635bff;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+          <line x1="1" y1="10" x2="23" y2="10"/>
+        </svg>
+        Secure Checkout
+      </span>
+      <h2>Complete Your Purchase</h2>
+      <p>All payments are processed securely via Stripe.</p>
+    </div>
+    
+    <div class="payment-section">
+      <div class="payment-container">
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h3>Select Your Plan</h3>
+          
+          <div class="plan-option" data-plan="starter" data-setup="5000" data-monthly="2000" onclick="selectPlanOption(this)">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="plan-option-name">Starter</span>
+              <span class="plan-option-price">$7,000</span>
+            </div>
+            <div class="plan-option-desc">$5,000 setup + $2,000/mo</div>
+          </div>
+          
+          <div class="plan-option selected" data-plan="growth" data-setup="8000" data-monthly="3500" onclick="selectPlanOption(this)">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="plan-option-name">Growth</span>
+              <span class="plan-option-price">$11,500</span>
+            </div>
+            <div class="plan-option-desc">$8,000 setup + $3,500/mo • Most Popular</div>
+          </div>
+          
+          <div class="plan-option" data-plan="scale" data-setup="12000" data-monthly="5000" onclick="selectPlanOption(this)">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="plan-option-name">Scale</span>
+              <span class="plan-option-price">$17,000</span>
+            </div>
+            <div class="plan-option-desc">$12,000 setup + $5,000/mo</div>
+          </div>
+          
+          <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 1.5rem; padding-top: 1.5rem;">
+            <div class="order-line">
+              <span>Setup Fee</span>
+              <span id="orderSetup">$8,000</span>
+            </div>
+            <div class="order-line">
+              <span>First Month</span>
+              <span id="orderMonthly">$3,500</span>
+            </div>
+            <div class="order-line">
+              <span>Processing Fee (2.9%)</span>
+              <span id="orderFee">$333.50</span>
+            </div>
+            <div class="order-line total">
+              <span>Total Due Today</span>
+              <span id="orderTotal">$11,833.50</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Payment Form -->
+        <div class="payment-form-container">
+          <div class="payment-form-header">
+            <h3>Payment Details</h3>
+            <div class="stripe-badge">
+              <span>Powered by</span>
+              <svg viewBox="0 0 60 25" fill="#635bff" width="40" height="16">
+                <path d="M59.64 14.28h-8.06c.19 1.93 1.6 2.55 3.2 2.55 1.64 0 2.96-.37 4.05-.95v3.32a10.3 10.3 0 0 1-4.56.95c-4.01 0-6.83-2.5-6.83-7.28 0-4.19 2.39-7.32 6.29-7.32 3.87 0 5.94 2.87 5.94 7.05 0 .57-.03 1.15-.03 1.68zm-5.92-5.62c-1.03 0-2.17.73-2.17 2.58h4.25c0-1.85-1.07-2.58-2.08-2.58zM40.95 20.3c-1.44 0-2.32-.6-2.9-1.04l-.02 4.63-4.12.87V5.57h3.76l.1 1.03a4.32 4.32 0 0 1 3.23-1.29c2.9 0 5.62 2.6 5.62 7.13 0 5.06-2.7 7.86-5.67 7.86zm-.63-11.31c-1.18 0-1.81.43-2.25.95l.03 6.43c.42.47 1.03.91 2.22.91 1.73 0 2.88-1.96 2.88-4.17 0-2.16-1.17-4.12-2.88-4.12z"/>
+              </svg>
+            </div>
+          </div>
+          
+          <div class="payment-input-group">
+            <label>Email Address</label>
+            <input type="email" id="paymentEmail" placeholder="john@company.com">
+          </div>
+          
+          <div class="payment-input-group">
+            <label>Card Number</label>
+            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+            <div class="card-brands">
+              <span class="card-brand visa">VISA</span>
+              <span class="card-brand mc">MC</span>
+              <span class="card-brand amex">AMEX</span>
+            </div>
+          </div>
+          
+          <div class="input-row">
+            <div class="payment-input-group">
+              <label>Expiration</label>
+              <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7">
+            </div>
+            <div class="payment-input-group">
+              <label>CVC</label>
+              <input type="text" id="cardCvc" placeholder="123" maxlength="4">
+            </div>
+          </div>
+          
+          <div class="payment-input-group">
+            <label>Name on Card</label>
+            <input type="text" id="cardName" placeholder="John Smith">
+          </div>
+          
+          <div class="payment-input-group">
+            <label>Billing ZIP Code</label>
+            <input type="text" id="billingZip" placeholder="22102">
+          </div>
+          
+          <button class="payment-btn" id="paymentSubmit">
+            <span class="btn-text">Pay $11,833.50</span>
+          </button>
+          
+          <div class="payment-secure">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Secured with 256-bit SSL encryption
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Success Modal -->
+  <div class="payment-modal" id="paymentModal">
+    <div class="payment-modal-content">
+      <div class="payment-modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h3>Payment Successful!</h3>
+      <p>Thank you for your purchase. A confirmation email has been sent.</p>
+      <div class="payment-receipt">
+        <div class="receipt-row">
+          <span>Plan</span>
+          <span id="receiptPlan">Growth</span>
+        </div>
+        <div class="receipt-row">
+          <span>Transaction ID</span>
+          <span id="receiptId">TXN-2024-XXXX</span>
+        </div>
+        <div class="receipt-row">
+          <span>Date</span>
+          <span id="receiptDate"></span>
+        </div>
+        <div class="receipt-row total">
+          <span>Amount Paid</span>
+          <span id="receiptTotal">$11,833.50</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="closeModal" style="width: 100%; justify-content: center;">Got it, thanks!</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="Parabilli_logo.png" alt="Parabilis">
+          </a>
+          <p>Empowering government contractors with flexible financing and strategic marketing to accelerate growth.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="why-us.html">Why Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="contact.html#faq">FAQ</a></li>
+            <li><a href="pricing.html#testimonials">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="pricing.html#payment">Payment</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+17036637169">(703) 663-7169</a></li>
+            <li><a href="mailto:grow@parabilis.com">grow@parabilis.com</a></li>
+            <li>McLean, VA 22102</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Parabilis. All rights reserved.</p>
+        <p>Designed for GovCon Success</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Fade in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Pricing Toggle
+    const pricingToggle = document.getElementById('pricingToggle');
+    const toggleLabel1 = document.getElementById('toggleLabel1');
+    const toggleLabel2 = document.getElementById('toggleLabel2');
+
+    pricingToggle.addEventListener('change', () => {
+      toggleLabel1.classList.toggle('active', !pricingToggle.checked);
+      toggleLabel2.classList.toggle('active', pricingToggle.checked);
+      
+      document.querySelectorAll('.price-setup').forEach(el => {
+        el.style.display = pricingToggle.checked ? 'none' : 'inline';
+      });
+      
+      document.querySelectorAll('.price').forEach(el => {
+        if (pricingToggle.checked) {
+          el.innerHTML = el.innerHTML.replace(' + ', '');
+        }
+      });
+    });
+
+    // Payment functionality
+    let selectedPlan = { name: 'Growth', setup: 8000, monthly: 3500 };
+
+    function updateOrderSummary() {
+      const subtotal = selectedPlan.setup + selectedPlan.monthly;
+      const fee = subtotal * 0.029;
+      const total = subtotal + fee;
+      
+      document.getElementById('orderSetup').textContent = '$' + selectedPlan.setup.toLocaleString();
+      document.getElementById('orderMonthly').textContent = '$' + selectedPlan.monthly.toLocaleString();
+      document.getElementById('orderFee').textContent = '$' + fee.toFixed(2);
+      document.getElementById('orderTotal').textContent = '$' + total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      
+      document.querySelector('.payment-btn .btn-text').textContent = 'Pay $' + total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function selectPlanOption(element) {
+      document.querySelectorAll('.plan-option').forEach(opt => opt.classList.remove('selected'));
+      element.classList.add('selected');
+      
+      selectedPlan = {
+        name: element.dataset.plan.charAt(0).toUpperCase() + element.dataset.plan.slice(1),
+        setup: parseInt(element.dataset.setup),
+        monthly: parseInt(element.dataset.monthly)
+      };
+      
+      updateOrderSummary();
+    }
+
+    function selectPlan(planName) {
+      const planOption = document.querySelector(`.plan-option[data-plan="${planName}"]`);
+      if (planOption) {
+        selectPlanOption(planOption);
+      }
+    }
+
+    // Card number formatting
+    document.getElementById('cardNumber').addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+      let formatted = '';
+      for (let i = 0; i < value.length; i++) {
+        if (i > 0 && i % 4 === 0) formatted += ' ';
+        formatted += value[i];
+      }
+      e.target.value = formatted;
+    });
+
+    // Expiry formatting
+    document.getElementById('cardExpiry').addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+      if (value.length >= 2) {
+        value = value.substring(0, 2) + ' / ' + value.substring(2, 4);
+      }
+      e.target.value = value;
+    });
+
+    // CVC - numbers only
+    document.getElementById('cardCvc').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '');
+    });
+
+    // Payment submission
+    document.getElementById('paymentSubmit').addEventListener('click', () => {
+      const email = document.getElementById('paymentEmail').value;
+      const cardNumber = document.getElementById('cardNumber').value;
+      const expiry = document.getElementById('cardExpiry').value;
+      const cvc = document.getElementById('cardCvc').value;
+      const name = document.getElementById('cardName').value;
+      const zip = document.getElementById('billingZip').value;
+
+      if (!email || !cardNumber || !expiry || !cvc || !name || !zip) {
+        alert('Please fill in all payment fields.');
+        return;
+      }
+
+      if (cardNumber.replace(/\s/g, '').length < 16) {
+        alert('Please enter a valid card number.');
+        return;
+      }
+
+      const btn = document.getElementById('paymentSubmit');
+      btn.disabled = true;
+      btn.innerHTML = '<span style="display: inline-block; width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite;"></span>';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<span class="btn-text">Pay $' + ((selectedPlan.setup + selectedPlan.monthly) * 1.029).toLocaleString(undefined, { minimumFractionDigits: 2 }) + '</span>';
+
+        const txnId = 'TXN-' + new Date().getFullYear() + '-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        
+        document.getElementById('receiptPlan').textContent = selectedPlan.name;
+        document.getElementById('receiptId').textContent = txnId;
+        document.getElementById('receiptDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        document.getElementById('receiptTotal').textContent = '$' + ((selectedPlan.setup + selectedPlan.monthly) * 1.029).toLocaleString(undefined, { minimumFractionDigits: 2 });
+
+        document.getElementById('paymentModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }, 2500);
+    });
+
+    // Close modal
+    document.getElementById('closeModal').addEventListener('click', () => {
+      document.getElementById('paymentModal').classList.remove('active');
+      document.body.style.overflow = '';
+      
+      // Reset form
+      document.getElementById('paymentEmail').value = '';
+      document.getElementById('cardNumber').value = '';
+      document.getElementById('cardExpiry').value = '';
+      document.getElementById('cardCvc').value = '';
+      document.getElementById('cardName').value = '';
+      document.getElementById('billingZip').value = '';
+    });
+
+    document.getElementById('paymentModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('paymentModal')) {
+        document.getElementById('closeModal').click();
+      }
+    });
+
+    // Initialize
+    updateOrderSummary();
+  </script>
+  
+  <style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services – 30-Day Growth Sprint | Parabilis</title>
+  <meta name="description" content="Our 30-day growth sprint delivers financing, marketing strategy, and brand optimization for government contractors. See the timeline and deliverables.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ROI Calculator Styles */
+    .calculator-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      color: white;
+    }
+    
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+    
+    .calculator-inputs h3,
+    .calculator-results h3 {
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+    
+    .slider-group {
+      margin-bottom: 2rem;
+    }
+    
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+    
+    .slider-group label span {
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+    
+    .slider-group input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      outline: none;
+      -webkit-appearance: none;
+    }
+    
+    .slider-group input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .result-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    
+    .result-card .result-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    
+    .result-card .result-label {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 0.25rem;
+    }
+    
+    .result-card.highlight {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border: none;
+    }
+    
+    .result-card.highlight .result-value {
+      color: var(--dark);
+    }
+    
+    .result-card.highlight .result-label {
+      color: rgba(0, 0, 0, 0.7);
+    }
+    
+    @media (max-width: 800px) {
+      .calculator-grid { grid-template-columns: 1fr; }
+      .calculator-section { padding: 2rem; }
+    }
+    
+    /* Deliverables Grid */
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    
+    .deliverable-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+    }
+    
+    .deliverable-item svg {
+      width: 24px;
+      height: 24px;
+      color: var(--success);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    
+    .deliverable-item h4 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .deliverable-item p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin: 0;
+    }
+    
+    @media (max-width: 768px) {
+      .deliverables-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header id="header">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="Parabilli_logo.png" alt="Parabilis">
+      </a>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <nav id="navMenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="why-us.html">Why Us</a></li>
+          <li><a href="services.html" class="active">Services</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <h1>30-Day Growth Sprint</h1>
+    <p>A proven process to accelerate your GovCon business with financing and strategic marketing.</p>
+  </div>
+
+  <!-- Timeline Section -->
+  <section class="fade-in">
+    <div class="section-header">
+      <span class="section-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        The Process
+      </span>
+      <h2>Your 30-Day Timeline</h2>
+      <p>From kickoff to results in just four weeks. Here's what to expect.</p>
+    </div>
+    
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-marker">1</div>
+        <div class="timeline-content">
+          <h3>Week 1: Discovery & Setup</h3>
+          <p>We audit your current digital footprint, analyze competitors, and set up tracking infrastructure. You'll also complete our streamlined financing pre-qualification.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item fade-in">
+        <div class="timeline-marker">2</div>
+        <div class="timeline-content">
+          <h3>Week 2: Strategy & Foundation</h3>
+          <p>Develop your GovCon-focused keyword strategy, optimize Google Business Profile, and begin technical SEO improvements across your site.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item fade-in">
+        <div class="timeline-marker">3</div>
+        <div class="timeline-content">
+          <h3>Week 3: Content & Campaigns</h3>
+          <p>Launch targeted ad campaigns, publish optimized content, and implement conversion tracking. Your financing facility is finalized and ready to draw.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item fade-in">
+        <div class="timeline-marker">4</div>
+        <div class="timeline-content">
+          <h3>Week 4: Optimize & Report</h3>
+          <p>Review initial performance data, optimize campaigns, and deliver your comprehensive analytics dashboard and growth roadmap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables Section -->
+  <section class="fade-in" style="background: var(--white); max-width: none; padding: 5rem 2rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div class="section-header">
+        <span class="section-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          What You Get
+        </span>
+        <h2>Deliverables & KPIs</h2>
+        <p>Tangible outputs and measurable results from your 30-day sprint.</p>
+      </div>
+      
+      <div class="deliverables-grid">
+        <div class="deliverable-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div>
+            <h4>Financing Pre-Qualification</h4>
+            <p>Line of credit facility sized for your contract pipeline</p>
+          </div>
+        </div>
+        
+        <div class="deliverable-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div>
+            <h4>SEO Audit Report</h4>
+            <p>100+ point technical and content analysis</p>
+          </div>
+        </div>
+        
+        <div class="deliverable-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div>
+            <h4>Google Business Optimization</h4>
+            <p>Fully optimized profile with photos and posts</p>
+          </div>
+        </div>
+        
+        <div class="deliverable-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div>
+            <h4>Keyword Strategy</h4>
+            <p>GovCon-focused keyword research and mapping</p>
+          </div>
+        </div>
+        
+        <div class="deliverable-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div>
+            <h4>Paid Ad Campaign</h4>
+            <p>Google Ads campaign targeting decision makers</p>
+          </div>
+        </div>
+        
+        <div class="deliverable-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div>
+            <h4>Analytics Dashboard</h4>
+            <p>Real-time performance tracking and insights</p>
+          </div>
+        </div>
+        
+        <div class="deliverable-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div>
+            <h4>Content Assets</h4>
+            <p>2-4 optimized pages or blog posts</p>
+          </div>
+        </div>
+        
+        <div class="deliverable-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div>
+            <h4>Monthly Strategy Call</h4>
+            <p>Ongoing optimization and growth planning</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI Calculator -->
+  <section class="fade-in" id="calculator">
+    <div class="section-header">
+      <span class="section-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+          <line x1="8" y1="6" x2="16" y2="6"/>
+          <line x1="8" y1="10" x2="16" y2="10"/>
+          <line x1="8" y1="14" x2="12" y2="14"/>
+        </svg>
+        Calculate Your ROI
+      </span>
+      <h2>See Your Potential Returns</h2>
+      <p>Estimate the impact of strategic marketing on your GovCon pipeline.</p>
+    </div>
+    
+    <div class="calculator-section">
+      <div class="calculator-grid">
+        <div class="calculator-inputs">
+          <h3>Your Inputs</h3>
+          
+          <div class="slider-group">
+            <label>
+              Monthly Ad Spend
+              <span id="adSpendValue">$5,000</span>
+            </label>
+            <input type="range" id="adSpend" min="1000" max="20000" step="500" value="5000">
+          </div>
+          
+          <div class="slider-group">
+            <label>
+              Average Contract Value
+              <span id="contractValue">$100,000</span>
+            </label>
+            <input type="range" id="contract" min="10000" max="500000" step="5000" value="100000">
+          </div>
+          
+          <div class="slider-group">
+            <label>
+              Conversion Rate
+              <span id="conversionValue">5%</span>
+            </label>
+            <input type="range" id="conversion" min="1" max="15" step="0.5" value="5">
+          </div>
+        </div>
+        
+        <div class="calculator-results">
+          <h3>Projected Results</h3>
+          
+          <div class="result-card">
+            <div class="result-value" id="resultLeads">25</div>
+            <div class="result-label">Estimated Monthly Leads</div>
+          </div>
+          
+          <div class="result-card">
+            <div class="result-value" id="resultCPL">$200</div>
+            <div class="result-label">Cost Per Lead</div>
+          </div>
+          
+          <div class="result-card">
+            <div class="result-value" id="resultRevenue">$125K</div>
+            <div class="result-label">Potential Monthly Revenue</div>
+          </div>
+          
+          <div class="result-card highlight">
+            <div class="result-value" id="resultROI">2,400%</div>
+            <div class="result-label">Estimated ROI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section>
+    <div class="cta-section fade-in">
+      <h2>Ready to Start Your Sprint?</h2>
+      <p>Get pre-qualified today and begin your 30-day transformation.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="pricing.html" class="btn btn-secondary">View Pricing</a>
+        <a href="contact.html" class="btn btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="Parabilli_logo.png" alt="Parabilis">
+          </a>
+          <p>Empowering government contractors with flexible financing and strategic marketing to accelerate growth.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="why-us.html">Why Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="contact.html#faq">FAQ</a></li>
+            <li><a href="pricing.html#testimonials">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="pricing.html#payment">Payment</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+17036637169">(703) 663-7169</a></li>
+            <li><a href="mailto:grow@parabilis.com">grow@parabilis.com</a></li>
+            <li>McLean, VA 22102</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Parabilis. All rights reserved.</p>
+        <p>Designed for GovCon Success</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Fade in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ROI Calculator
+    const adSpendSlider = document.getElementById('adSpend');
+    const contractSlider = document.getElementById('contract');
+    const conversionSlider = document.getElementById('conversion');
+
+    function formatCurrency(value) {
+      if (value >= 1000000) {
+        return '$' + (value / 1000000).toFixed(1) + 'M';
+      } else if (value >= 1000) {
+        return '$' + (value / 1000).toFixed(0) + 'K';
+      }
+      return '$' + value.toLocaleString();
+    }
+
+    function calculateROI() {
+      const adSpend = parseInt(adSpendSlider.value);
+      const contract = parseInt(contractSlider.value);
+      const conversion = parseFloat(conversionSlider.value);
+
+      // Update display values
+      document.getElementById('adSpendValue').textContent = formatCurrency(adSpend);
+      document.getElementById('contractValue').textContent = formatCurrency(contract);
+      document.getElementById('conversionValue').textContent = conversion + '%';
+
+      // Calculate results (assuming $200 CPL baseline)
+      const leads = Math.round(adSpend / 200);
+      const conversions = leads * (conversion / 100);
+      const revenue = conversions * contract;
+      const roi = ((revenue - adSpend) / adSpend) * 100;
+
+      // Update results
+      document.getElementById('resultLeads').textContent = leads;
+      document.getElementById('resultCPL').textContent = '$' + Math.round(adSpend / leads);
+      document.getElementById('resultRevenue').textContent = formatCurrency(revenue);
+      document.getElementById('resultROI').textContent = roi > 0 ? Math.round(roi).toLocaleString() + '%' : '0%';
+    }
+
+    adSpendSlider.addEventListener('input', calculateROI);
+    contractSlider.addEventListener('input', calculateROI);
+    conversionSlider.addEventListener('input', calculateROI);
+
+    // Initial calculation
+    calculateROI();
+  </script>
+</body>
+</html>
